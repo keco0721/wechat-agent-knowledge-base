@@ -28,6 +28,7 @@ This was my own daily setup before it became an open-source project:
 - **Forward it, it's filed**: articles, screenshots and material I come across in WeChat get forwarded to it and filed into the Obsidian knowledge base under the manual's three-layer evidence model (source text / observations and speculation kept apart / conclusions with a traceable reference). The internship and resume posts I saved are filed exactly this way, one by one.
 - **Reminders**: calendar events and things I hand over get a WeChat reminder 30 minutes in advance.
 - **Images, files and voice all work**: images and files are downloaded, decrypted and stored locally; voice messages are transcribed automatically.
+- **Desktop shortcut**: once the vault is set up, there is a shortcut on my desktop — one click opens it.
 
 Field data (first three days live, 2026-11-19–21): 47 WeChat messages, all replied, 20 with images; 7 new notes added to the knowledge base in the same period.
 
