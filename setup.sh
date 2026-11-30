@@ -33,7 +33,7 @@ echo "    依赖安装完成"
 if [ "${1:-}" = "--service" ]; then
   echo "==> 安装 systemd 服务（需要 sudo）"
   UNIT=/etc/systemd/system/wechat-bridge.service
-  sed -e "s|/path/to/wechat-agent-bridge|$ROOT|g" \
+  sed -e "s|/path/to/wechat-agent-knowledge-base|$ROOT|g" \
       -e "s|^User=.*||" \
       "$BRIDGE/wechat-bridge.service.example" | sudo tee "$UNIT" >/dev/null
   # 以当前用户运行，避免 root 权限过大；如需 root，把下一行删掉并在 unit 里写 User=root
