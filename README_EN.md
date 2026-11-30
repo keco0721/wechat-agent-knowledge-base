@@ -2,11 +2,32 @@
 
 [中文](README.md) | English
 
-Connect your AI assistant to WeChat and give it a local knowledge base:
+Connect an AI agent to your personal WeChat — and let everything you forward in chat settle into a local knowledge base on its own.
 
-- **WeChat access**: Built on Tencent's official ClawBot plugin and its iLink protocol (not a grey-market protocol simulation). After QR-code authorization, your AI assistant appears as a contact in your WeChat. It can send and receive text, images, files and videos; voice messages are transcribed automatically.
-- **Always-on bridge**: A Python daemon long-polls for new messages, downloads and decrypts attachments to local storage, and appends every message to an inbox file for your AI assistant (or you) to read and reply to.
-- **Local knowledge base**: Ships with an Obsidian vault template and a *WeChat Knowledge-Base Workflow Manual*, so material you forward in chat can be classified, deduplicated and filed into the knowledge base under one consistent set of rules.
+Plenty of open-source projects connect a large model to WeChat, but most of them stop at "you can chat in WeChat". This one goes one step further: **chat is not just chat — material should stay**. Screenshots, articles and voice messages you forward in WeChat are classified, deduplicated and filed into an Obsidian knowledge base following the three-layer evidence model in the *WeChat Knowledge-Base Workflow Manual* — only things genuinely understood get kept, observations and speculation are kept apart, and what is not yet understood gets its own list.
+
+## How it compares
+
+| Project | Access | Agent | Knowledge-base persistence | Best for |
+| --- | --- | --- | --- | --- |
+| [chatgpt-on-wechat](https://github.com/zhayujie/chatgpt-on-wechat) (~48k stars) | Official Accounts / WeCom / Feishu / DingTalk (personal WeChat channel no longer maintained) | Switchable models; v2.0 is an agent framework | Enterprise customer-service KB | Multi-channel bots, multiple models |
+| [WeClaw](https://github.com/fastclaw-ai/weclaw) (~1.7k stars) | Reverse-engineered iLink protocol | Claude / Codex / Gemini, etc. | None | Driving several models from WeChat |
+| [SteerWX](https://github.com/samzhou1972/steerwx) (5 stars) | Official Tencent ClawBot plugin | ChatGPT / Codex | None | Remote-controlling Codex on Windows via WeChat |
+| [dsh-clawbot](https://github.com/cryjkd/dsh-clawbot) (11 stars) | Official iLink gateway | DeepSeek Harness | None | Receiving AI notifications |
+| **This project** | **Official Tencent ClawBot plugin** | **Muse by default (with memory and proactive pushes)** | **Local Obsidian KB + three-layer evidence model + triage tool** | **Turning what passes through WeChat into your own knowledge base** |
+
+To be honest: this project does personal WeChat private chats only — no group chats, no multi-channel support. Muse is the default; other models only work through the stateless examples in `examples/`. If you need a group-chat bot or multi-model routing, the projects above are a better fit.
+
+## How I use it
+
+This was my own daily setup before it became an open-source project:
+
+- **Daily 08:00 WeChat push**: today's class schedule + one open question from the knowledge base + one small thing I can do today, delivered to my WeChat on time.
+- **Forward it, it's filed**: articles, screenshots and material I come across in WeChat get forwarded to it and filed into the Obsidian knowledge base under the manual's three-layer evidence model (source text / observations and speculation kept apart / conclusions with a traceable reference). The internship and resume posts I saved are filed exactly this way, one by one.
+- **Reminders**: calendar events and things I hand over get a WeChat reminder 30 minutes in advance.
+- **Images, files and voice all work**: images and files are downloaded, decrypted and stored locally; voice messages are transcribed automatically.
+
+Field data (first three days live, 2026-11-19–21): 47 WeChat messages, all replied, 20 with images; 7 new notes added to the knowledge base in the same period.
 
 **Muse is the default agent.** The full experience is a trio: the bridge moves WeChat messages in and out reliably, Muse understands and replies (with memory and context), files material into the knowledge base following the workflow manual, and runs proactive jobs such as a daily briefing push. Without Muse you can still plug in another LLM via `examples/`, but that is stateless Q&A — a different league.
 
