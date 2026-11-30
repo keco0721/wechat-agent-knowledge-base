@@ -1,5 +1,7 @@
 # WeChat ClawBot × AI Assistant × Local Knowledge Base
 
+[![GitHub stars](https://img.shields.io/github/stars/keco0721/wechat-agent-knowledge-base?style=flat-square)](https://github.com/keco0721/wechat-agent-knowledge-base/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 [中文](README.md) | English
 
 Connect an AI agent to your personal WeChat — and let everything you forward in chat settle into a local knowledge base on its own.
@@ -28,6 +30,35 @@ This was my own daily setup before it became an open-source project:
 - **Images, files and voice all work**: images and files are downloaded, decrypted and stored locally; voice messages are transcribed automatically.
 
 Field data (first three days live, 2026-11-19–21): 47 WeChat messages, all replied, 20 with images; 7 new notes added to the knowledge base in the same period.
+
+## What it can do
+
+| Capability | How |
+| --- | --- |
+| Send and receive | Text, images, files and videos, both ways; voice messages are transcribed automatically |
+| Official channel | Tencent's official ClawBot plugin, iLink protocol — no reverse-engineered protocol, no simulated login |
+| Always on, self-healing | Long-polling daemon plus health checks; restarts itself when it drops |
+| Knowledge-base persistence | Three-layer evidence model + four-step sync + the `kb_triage` triage tool (see below) |
+| Proactive jobs | Daily 08:00 briefing push and 30-minute advance reminders, without being asked |
+| Lightweight | Pure Python, one-click `setup.sh` — no Docker, no Node |
+| Private | Credentials and chat history stay local; the knowledge base is your own private vault |
+
+## How knowledge gets screened into the base
+
+Not everything goes into the knowledge base. The *WeChat Knowledge-Base Workflow Manual* runs four steps: receive → screen and layer → dedupe and file → trace back. Every message passes three layers:
+
+- **Layer 1 — Source text / attachments**: kept verbatim, with an ID, so who said it and where it came from are always traceable
+- **Layer 2 — Observation / interpretation / speculation / untested items, kept apart**: facts are facts, guesses are guesses; a single sentence mixing fact, speculation, a question and an action gets split and judged separately
+- **Layer 3 — Conclusions**: written only when the evidence bar is met, and always with a traceable reference and a stated scope
+
+What never gets in: whole copied courseware, concepts copied without understanding, long articles saved for later. Only things genuinely understood get kept; what is not yet understood goes on its own "not yet understood" list to come back to later. `tools/kb_triage.py` is the triage tool built on exactly these rules — message IDs deduplicated, observations and speculation recorded separately.
+
+## Author's note
+
+- Author: a sophomore mechatronics student who built this while learning — my first open-source project.
+- Development time: the core pipeline worked in a single evening on 2026-11-19 (QR scan, first test message the same night); packaged as a shareable project on 11-20, then knowledge-base triage and self-healing guards were added over the following ten days; open-sourced on 11-30.
+- In daily use since 2026-11-19, with the daily 08:00 WeChat briefing running every morning.
+- The biggest lesson from building it: an agent is rarely short on capability — it is short on an entry point and on persistence. An entry point too far from daily life never gets used, and material from chat that never settles anywhere is lost.
 
 **Muse is the default agent.** The full experience is a trio: the bridge moves WeChat messages in and out reliably, Muse understands and replies (with memory and context), files material into the knowledge base following the workflow manual, and runs proactive jobs such as a daily briefing push. Without Muse you can still plug in another LLM via `examples/`, but that is stateless Q&A — a different league.
 
