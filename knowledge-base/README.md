@@ -10,6 +10,12 @@
 3. 在 Obsidian 设置 → 核心插件 → 模板里，把模板文件夹设为 `templates`。
 4. 新建笔记时套用 `templates/笔记模板.md`，写完在 `index.md` 里加一行索引。
 
+5. 桌面快捷方式（可选）：想一点就开，在项目根目录跑：
+   ```bash
+   python3 tools/make_kb_shortcut.py
+   ```
+   会在桌面创建一个快捷方式（Linux 是 `.desktop`，Windows 是 `.url`）。需要本机已安装 Obsidian，并且已经用它打开过一次这个仓库（让 Obsidian 登记仓库名）。`--dry-run` 只打印不写文件。
+
 ## 原则（重要）
 
 - 只放自己真正理解了的东西，一条笔记只讲清一个概念。

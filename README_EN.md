@@ -170,6 +170,7 @@ Copy `knowledge-base/` to your computer and open it in Obsidian as a vault; set 
 | `knowledge-base/` | Obsidian vault template (index, to-write list, note template, sample note) |
 | `docs/微信知识库工作手册.md` | Workflow manual: classification, deduplication, follow-up questions, filing rules |
 | `tools/kb_triage.py` | Knowledge-base triage tool: classify, dedupe and file imported material per the manual |
+| `tools/make_kb_shortcut.py` | Desktop shortcut: create a desktop shortcut that opens the knowledge base in Obsidian (Linux .desktop / Windows .url) |
 | `tools/kb_sync.sh` | Knowledge-base auto-sync: git commit and push when there are changes |
 | `tools/bridge_guard.sh` | Health check: restarts the daemon if it dies (systemd or nohup fallback) |
 

@@ -175,6 +175,7 @@ bridge/.venv/bin/python examples/llm_agent.py
 | `knowledge-base/` | Obsidian 知识库模板（索引、待写清单、笔记模板、示例笔记） |
 | `docs/微信知识库工作手册.md` | 微信资料分类、去重、追问、归档的工作规则 |
 | `tools/kb_triage.py` | 知识库分拣工具：按手册规则给导入资料分类型、查重、自动归档 |
+| `tools/make_kb_shortcut.py` | 桌面快捷方式：在桌面创建一键打开知识库的快捷方式（Linux .desktop / Windows .url） |
 | `tools/kb_sync.sh` | 知识库自动同步：有改动时自动 git 提交并推送 |
 | `tools/bridge_guard.sh` | 健康检查：守护进程掉线时自动拉起（systemd 或 nohup 兜底） |
 
