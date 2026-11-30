@@ -1,0 +1,12 @@
+# 凭证与运行状态：绝对不要提交到任何仓库
+account.json
+pending_login.json
+state.json
+inbox.jsonl
+verify_code.txt
+qr_content.txt
+qr.png
+*.log
+media/
+.venv/
+__pycache__/

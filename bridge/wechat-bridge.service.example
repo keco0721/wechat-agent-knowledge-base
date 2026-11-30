@@ -1,0 +1,19 @@
+[Unit]
+Description=WeChat ClawBot bridge daemon
+After=network.target
+
+[Service]
+Type=simple
+# 改成你的实际路径和运行用户
+WorkingDirectory=/path/to/wechat-clawbot-bridge/bridge
+ExecStart=/path/to/wechat-clawbot-bridge/bridge/.venv/bin/python /path/to/wechat-clawbot-bridge/bridge/bridge_daemon.py
+Restart=always
+RestartSec=5
+# 如果你的机器访问外网需要代理，取消下面三行的注释并填上代理地址
+#Environment=http_proxy=http://your-proxy:3128
+#Environment=https_proxy=http://your-proxy:3128
+#Environment=all_proxy=http://your-proxy:3128
+Environment=no_proxy=localhost,127.0.0.1,::1
+
+[Install]
+WantedBy=multi-user.target
